@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>InvoiceRoad | Simplify. Manage. Grow.</title>
+  <meta name="description" content="Modern restaurant billing, POS and business management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#101827;
+      --navy2:#182438;
+      --gold:#d9ad62;
+      --cream:#f7f5f0;
+      --white:#fff;
+      --muted:#aab4c2;
+      --ink:#172235;
+    }
+    * {box-sizing:border-box;margin:0;padding:0}
+    body {font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+    a {text-decoration:none;color:inherit}
+    .nav {background:var(--navy);color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+    .brand {font-size:23px;font-weight:800;letter-spacing:-1px}
+    .brand span {color:var(--gold)}
+    .nav-links {display:flex;gap:30px;align-items:center;font-size:13px;color:#d3d9e2}
+    .btn {display:inline-block;background:var(--gold);color:var(--navy);padding:13px 21px;border-radius:7px;font-weight:700;font-size:13px}
+    .hero {background:radial-gradient(ellipse at 75% 20%,#293b55 0%,transparent 42%),var(--navy);color:white;padding:95px 8% 115px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+    .eyebrow {color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:22px}
+    h1 {font-family:'Playfair Display',serif;font-size:clamp(42px,5.5vw,72px);line-height:1.1;max-width:650px}
+    h1 span {color:var(--gold)}
+    .hero p {color:#c0c9d5;line-height:1.8;margin:25px 0 32px;max-width:490px;font-size:15px}
+    .hero-actions {display:flex;gap:13px;flex-wrap:wrap}
+    .secondary {border:1px solid #566174;color:white;padding:12px 20px;border-radius:7px;font-size:13px}
+    .preview {background:#fff;color:var(--ink);border:1px solid #dce1e8;border-radius:15px;padding:23px;box-shadow:0 25px 70px #0005;transform:rotate(1deg)}
+    .preview-head {display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .preview-head strong {font-size:14px}
+    .status {background:#e8f7ee;color:#21804b;padding:6px 10px;border-radius:20px;font-size:10px}
+    .stats {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .stat {padding:16px;background:#f5f6f8;border-radius:9px}
+    .stat small {color:#7d8795;font-size:10px}
+    .stat h3 {font-size:23px;margin-top:8px}
+    .chart {height:125px;background:linear-gradient(160deg,#e8dfc9,#f4f2eb);border-radius:9px;margin-top:15px;position:relative;overflow:hidden}
+    .chart svg {width:100%;height:100%}
+    .section {padding:85px 8%}
+    .section-head {text-align:center;max-width:620px;margin:0 auto 45px}
+    .section-head h2 {font-family:'Playfair Display',serif;font-size:36px;color:var(--navy)}
+    .section-head p {color:#76808d;margin-top:13px;line-height:1.7;font-size:14px}
+    .features {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .feature {background:white;border:1px solid #e7e8eb;border-radius:12px;padding:27px;transition:.25s}
+    .feature:hover {transform:translateY(-5px);box-shadow:0 15px 35px #1a294016}
+    .feature-icon {font-size:26px;margin-bottom:17px}
+    .feature h3 {font-size:16px;margin-bottom:10px}
+    .feature p {font-size:13px;color:#7a8491;line-height:1.7}
+    .pricing {background:#101827;color:white}
+    .pricing .section-head h2 {color:white}
+    .pricing .section-head p {color:#aeb8c5}
+    .plans {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .plan {border:1px solid #354155;border-radius:12px;padding:24px;background:#172438}
+    .plan.popular {border-color:var(--gold);background:#202c3e}
+    .plan h3 {font-size:16px}
+    .price {font-size:30px;font-weight:800;margin:18px 0 7px}
+    .price small {font-size:11px;color:#9da8b7;font-weight:400}
+    .plan p {color:#aab4c2;font-size:11px;margin-bottom:20px}
+    .plan ul {list-style:none;font-size:12px;color:#d2d8e0;line-height:2.6}
+    .plan li:before {content:'✓ ';color:var(--gold)}
+    .plan .btn {display:block;text-align:center;margin-top:20px}
+    .cta {text-align:center;background:#f0ede5;padding:75px 8%}
+    .cta h2 {font-family:'Playfair Display',serif;font-size:35px;color:var(--navy)}
+    .cta p {color:#75808d;margin:15px auto 25px;max-width:480px;line-height:1.7;font-size:14px}
+    footer {background:#0c1421;color:#9ba6b5;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+    @media(max-width:900px) {
+      .hero {grid-template-columns:1fr;padding-top:70px}
+      .features {grid-template-columns:repeat(2,1fr)}
+      .plans {grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px) {
+      .nav {padding:17px 5%}
+      .nav-links a:not(.btn) {display:none}
+      .hero {padding:65px 6% 75px;gap:38px}
+      .preview {transform:none}
+      .section {padding:65px 6%}
+      .features,.plans {grid-template-columns:1fr}
+      .section-head h2,.cta h2 {font-size:29px}
+      footer {padding:25px 6%}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="#" class="brand">Invoice<span>Road.</span></a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="login.html" class="btn">Sign In</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">The smarter way to run your restaurant</div>
+        <h1>Simplify. <span>Manage.</span> Grow.</h1>
+        <p>Bring your restaurant operations together with intelligent order management, beautiful digital invoices and effortless business insights.</p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn">Get Started →</a>
+          <a href="#features" class="secondary">Explore Features</a>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="preview-head">
+          <strong>Business Overview</strong>
+          <span class="status">● Live Preview</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Total Orders</small><h3>128</h3></div>
+          <div class="stat"><small>Revenue</small><h3>$4,820</h3></div>
+          <div class="stat"><small>Invoices</small><h3>96</h3></div>
+          <div class="stat"><small>Active Tables</small><h3>12</h3></div>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 400 125" preserveAspectRatio="none">
+            <path d="M0 100 Q50 90 80 75 T160 83 T240 42 T320 55 T400 15" fill="none" stroke="#b18a4b" stroke-width="3"/>
+            <path d="M0 100 Q50 90 80 75 T160 83 T240 42 T320 55 T400 15 L400 125 L0 125Z" fill="#d9ad62" opacity=".17"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div class="eyebrow">Everything in one place</div>
+        <h2>Run your business with confidence.</h2>
+        <p>One connected platform to manage everyday restaurant operations with greater clarity and control.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">📊</div><h3>Business Dashboard</h3><p>Understand your business performance through clear, useful operational insights.</p></article>
+        <article class="feature"><div class="feature-icon">🍽️</div><h3>Menu Management</h3><p>Organize food categories, products and selling prices in one place.</p></article>
+        <article class="feature"><div class="feature-icon">🪑</div><h3>Table Management</h3><p>Keep restaurant tables organized and track their availability.</p></article>
+        <article class="feature"><div class="feature-icon">🧾</div><h3>Digital Invoices</h3><p>Create professional non-GST invoices with unique identifiers.</p></article>
+        <article class="feature"><div class="feature-icon">🛍️</div><h3>Order Management</h3><p>Build orders, add menu items and record customer payments.</p></article>
+        <article class="feature"><div class="feature-icon">⚙️</div><h3>Workspace Settings</h3><p>Manage business details, subscription information and preferences.</p></article>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="section-head">
+        <div class="eyebrow">Simple subscription plans</div>
+        <h2>Choose your growth plan.</h2>
+        <p>Flexible monthly allowances for restaurants at different stages of growth.</p>
+      </div>
+      <div class="plans">
+        <article class="plan"><h3>Bronze</h3><div class="price">₹259 <small>/ month</small></div><p>4,500 monthly invoices</p><ul><li>Core POS features</li><li>Digital billing</li><li>Business dashboard</li></ul><a class="btn" href="register.html">Get Started</a></article>
+        <article class="plan popular"><h3>Silver · Popular</h3><div class="price">₹499 <small>/ month</small></div><p>10,500 monthly invoices</p><ul><li>Core POS features</li><li>Digital billing</li><li>Business dashboard</li></ul><a class="btn" href="register.html">Get Started</a></article>
+        <article class="plan"><h3>Gold</h3><div class="price">₹999 <small>/ month</small></div><p>16,500 monthly invoices</p><ul><li>Core POS features</li><li>Digital billing</li><li>Business dashboard</li></ul><a class="btn" href="register.html">Get Started</a></article>
+        <article class="plan"><h3>Platinum</h3><div class="price">₹1,999 <small>/ month</small></div><p>22,500 monthly invoices</p><ul><li>Core POS features</li><li>Digital billing</li><li>Business dashboard</li></ul><a class="btn" href="register.html">Get Started</a></article>
+      </div>
+    </section>
+
+    <section class="cta" id="about">
+      <h2>Make every business day simpler.</h2>
+      <p>Bring your orders, tables and digital billing together with InvoiceRoad.</p>
+      <a href="register.html" class="btn">Start Your Journey →</a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="brand">Invoice<span>Road.</span></a>
+    <span>© 2026 InvoiceRoad. Simplify. Manage. Grow.</span>
+    <span>Built for better business.</span>
+  </footer>
+</body>
+</html>
